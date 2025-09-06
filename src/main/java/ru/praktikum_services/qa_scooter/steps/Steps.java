@@ -3,6 +3,9 @@ package ru.praktikum_services.qa_scooter.steps;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 
 public class Steps {
 
@@ -57,4 +60,7 @@ public class Steps {
         webDriver.switchTo().window(handle);
     }
 
+    public void waitUntilVisible (By element) {
+        new WebDriverWait(webDriver, Duration.ofSeconds(3)).until(ExpectedConditions.visibilityOfElementLocated(element));
+    }
 }

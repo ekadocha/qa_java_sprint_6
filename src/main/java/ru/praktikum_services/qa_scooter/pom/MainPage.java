@@ -5,12 +5,6 @@ import org.openqa.selenium.By;
 public class MainPage {
 
     private final String url = "https://qa-scooter.praktikum-services.ru/";
-
-    // Первая стрелка в разделе "Вопросы о важном"
-    private final By firstChevron = By.id("accordion__heading-0");
-    // Первый ответ в разделе "Вопросы о важном"
-    private final By firstAnswer = By.id("accordion__panel-0");
-
     // Первая кнопка "Заказать" - в шапке сайта
     private final By buttonMakeOrderHeader = By.xpath(".//div[@class='Header_Nav__AGCXC']/button[text()='Заказать']");
     // Вторая кнопка "Заказать" - после "Как это работает"
@@ -23,14 +17,6 @@ public class MainPage {
 
     public String getUrl() {
         return url;
-    }
-
-    public By getFirstChevron() {
-        return firstChevron;
-    }
-
-    public By getFirstAnswer() {
-        return firstAnswer;
     }
 
     public By getButtonMakeOrderHeader() {
@@ -47,5 +33,20 @@ public class MainPage {
 
     public By getLogoYandex() {
         return logoYandex;
+    }
+
+    public By chevronById(int number) {
+        return By.id("accordion__heading-" + number);
+    }
+
+    public By answerById(int number, boolean hasChild) {
+        By result;
+        if (hasChild) {
+            result = By.xpath(".//div[@id='accordion__panel-" + number + "']/*[1]");
+
+        } else {
+            result = By.id("accordion__panel-" + number);
+        }
+        return result;
     }
 }
